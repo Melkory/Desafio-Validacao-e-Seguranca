@@ -3,6 +3,7 @@ package com.devsuperior.bds04.services;
 import com.devsuperior.bds04.dto.CityDTO;
 import com.devsuperior.bds04.entities.City;
 import com.devsuperior.bds04.repositories.CityRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,7 @@ public class CityService {
         return list.stream().map(x -> new CityDTO(x)).toList();
     }
 
-
+    @Transactional
     public CityDTO insert(CityDTO dto) {
         City entity = new City();
         entity.setName(dto.getName());
